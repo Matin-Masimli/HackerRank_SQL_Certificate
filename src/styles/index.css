@@ -1,0 +1,209 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens. Dark is the default; light overrides below.          */
+/* ------------------------------------------------------------------ */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --ql-canvas: #0a0f1a;
+  --ql-surface: #0e1522;
+  --ql-surface-2: #121b2a;
+  --ql-raised: #172133;
+  --ql-hover: #1b2639;
+  --ql-border: #1e293b;
+  --ql-border-strong: #2a3850;
+  --ql-fg: #e5eaf2;
+  --ql-muted: #9ba7b9;
+  --ql-subtle: #6c7a8f;
+  --ql-accent: #2dd4bf;
+  --ql-accent-strong: #5eead4;
+  --ql-accent-soft: rgb(45 212 191 / 0.1);
+  --ql-accent-line: rgb(45 212 191 / 0.35);
+  --ql-on-accent: #04201d;
+  --ql-success: #34d399;
+  --ql-success-soft: rgb(52 211 153 / 0.1);
+  --ql-warning: #fbbf24;
+  --ql-warning-soft: rgb(251 191 36 / 0.1);
+  --ql-danger: #f87171;
+  --ql-danger-soft: rgb(248 113 113 / 0.1);
+  --ql-info: #7cb4ff;
+  --ql-info-soft: rgb(124 180 255 / 0.1);
+  --ql-shadow: 0 1px 0 rgb(255 255 255 / 0.02) inset, 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  /* syntax colours */
+  --ql-syn-keyword: #7dd3fc;
+  --ql-syn-function: #c4b5fd;
+  --ql-syn-string: #fcd34d;
+  --ql-syn-number: #fda4af;
+  --ql-syn-comment: #64748b;
+  --ql-syn-operator: #94a3b8;
+  --ql-syn-type: #5eead4;
+  --ql-syn-name: #e5eaf2;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --ql-canvas: #f5f7fa;
+  --ql-surface: #ffffff;
+  --ql-surface-2: #f2f5f9;
+  --ql-raised: #ffffff;
+  --ql-hover: #eef2f7;
+  --ql-border: #e2e8f0;
+  --ql-border-strong: #cbd5e1;
+  --ql-fg: #0f172a;
+  --ql-muted: #475569;
+  --ql-subtle: #64748b;
+  --ql-accent: #0f766e;
+  --ql-accent-strong: #0d5f58;
+  --ql-accent-soft: rgb(13 148 136 / 0.08);
+  --ql-accent-line: rgb(13 148 136 / 0.35);
+  --ql-on-accent: #ffffff;
+  --ql-success: #047857;
+  --ql-success-soft: rgb(5 150 105 / 0.08);
+  --ql-warning: #b45309;
+  --ql-warning-soft: rgb(217 119 6 / 0.08);
+  --ql-danger: #b91c1c;
+  --ql-danger-soft: rgb(220 38 38 / 0.07);
+  --ql-info: #1d4ed8;
+  --ql-info-soft: rgb(37 99 235 / 0.07);
+  --ql-shadow: 0 1px 2px rgb(15 23 42 / 0.05), 0 8px 24px -16px rgb(15 23 42 / 0.18);
+  --ql-syn-keyword: #0b63b5;
+  --ql-syn-function: #7c3aed;
+  --ql-syn-string: #a3510b;
+  --ql-syn-number: #be123c;
+  --ql-syn-comment: #94a3b8;
+  --ql-syn-operator: #475569;
+  --ql-syn-type: #0f766e;
+  --ql-syn-name: #0f172a;
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --color-canvas: var(--ql-canvas);
+  --color-surface: var(--ql-surface);
+  --color-surface-2: var(--ql-surface-2);
+  --color-raised: var(--ql-raised);
+  --color-hover: var(--ql-hover);
+  --color-line: var(--ql-border);
+  --color-line-strong: var(--ql-border-strong);
+  --color-fg: var(--ql-fg);
+  --color-muted: var(--ql-muted);
+  --color-subtle: var(--ql-subtle);
+  --color-accent: var(--ql-accent);
+  --color-accent-strong: var(--ql-accent-strong);
+  --color-accent-soft: var(--ql-accent-soft);
+  --color-accent-line: var(--ql-accent-line);
+  --color-on-accent: var(--ql-on-accent);
+  --color-success: var(--ql-success);
+  --color-success-soft: var(--ql-success-soft);
+  --color-warning: var(--ql-warning);
+  --color-warning-soft: var(--ql-warning-soft);
+  --color-danger: var(--ql-danger);
+  --color-danger-soft: var(--ql-danger-soft);
+  --color-info: var(--ql-info);
+  --color-info-soft: var(--ql-info-soft);
+  --shadow-card: var(--ql-shadow);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background: var(--ql-canvas);
+    color: var(--ql-fg);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  ::selection {
+    background: var(--ql-accent-line);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ql-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  code,
+  kbd,
+  pre {
+    font-family: var(--font-mono);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ql-border-strong) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* SQL token colours (shared by CodeMirror and static code blocks)     */
+/* ------------------------------------------------------------------ */
+.tok-keyword { color: var(--ql-syn-keyword); font-weight: 500; }
+.tok-string, .tok-string2 { color: var(--ql-syn-string); }
+.tok-number, .tok-bool, .tok-atom { color: var(--ql-syn-number); }
+.tok-comment { color: var(--ql-syn-comment); font-style: italic; }
+.tok-operator, .tok-punctuation { color: var(--ql-syn-operator); }
+.tok-typeName { color: var(--ql-syn-type); }
+.tok-variableName, .tok-propertyName { color: var(--ql-syn-name); }
+.tok-variableName.tok-standard, .tok-standard { color: var(--ql-syn-function); }
+.tok-special { color: var(--ql-syn-function); }
+
+/* Inline code inside prose */
+.prose-code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.1em 0.38em;
+  border-radius: 5px;
+  background: var(--ql-surface-2);
+  border: 1px solid var(--ql-border);
+  color: var(--ql-fg);
+  white-space: nowrap;
+}
+
+/* CodeMirror host */
+.ql-editor .cm-editor { height: 100%; background: transparent; }
+.ql-editor .cm-editor.cm-focused { outline: none; }
+.ql-editor .cm-scroller { font-family: var(--font-mono); line-height: 1.65; }
+.ql-editor .cm-gutters { background: transparent; border-right: 1px solid var(--ql-border); color: var(--ql-subtle); }
+.ql-editor .cm-activeLineGutter { background: transparent; color: var(--ql-muted); }
+.ql-editor .cm-activeLine { background: rgb(127 127 127 / 0.06); }
+.ql-editor .cm-cursor { border-left-color: var(--ql-accent); border-left-width: 2px; }
+.ql-editor .cm-selectionBackground,
+.ql-editor .cm-focused .cm-selectionBackground,
+.ql-editor ::selection { background: var(--ql-accent-line) !important; }
+.ql-editor .cm-matchingBracket { background: var(--ql-accent-soft); outline: 1px solid var(--ql-accent-line); }
+.ql-editor .cm-tooltip { background: var(--ql-raised); border: 1px solid var(--ql-border-strong); border-radius: 8px; box-shadow: var(--ql-shadow); overflow: hidden; }
+.ql-editor .cm-tooltip-autocomplete ul li { padding: 2px 8px !important; font-family: var(--font-mono); font-size: 12.5px; }
+.ql-editor .cm-tooltip-autocomplete ul li[aria-selected] { background: var(--ql-accent-soft); color: var(--ql-fg); }
+.ql-editor .cm-completionDetail { color: var(--ql-subtle); font-style: normal; margin-left: 8px; }
+.ql-editor .cm-placeholder { color: var(--ql-subtle); }
+.ql-editor .cm-errorLine { background: var(--ql-danger-soft); }
+
+@keyframes ql-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.animate-fade-in { animation: ql-fade-in 180ms ease-out both; }
+
+@keyframes ql-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+.animate-soft-pulse { animation: ql-pulse 1.6s ease-in-out infinite; }
