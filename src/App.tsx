@@ -17,7 +17,7 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '') || undefined}>
       <Routes>
         <Route element={<AppLayout />}>
           <Route index element={<Dashboard />} />
